@@ -3,15 +3,15 @@ using UnityEngine.InputSystem;
 
 public class PlayerController : MonoBehaviour
 {
-    public float speed;
+    public float speed ;
 
-    // [6] set the range of the player's movement in x-axis
-    public float xRange = 10;
+    // [6] set the range of the player's movement in z-axis
+    public float zRange = 10;
 
     // [8] declare Projectile prefab variable
     public GameObject projectilePrefab;
 
-    private float horizontalInput;
+    private float verticalInput;
 
     // [1] declare a private InputAction variable
     private InputAction moveAction;
@@ -32,25 +32,19 @@ public class PlayerController : MonoBehaviour
     void Update()
     {
         // [3] use input system to get horizontal input
-        horizontalInput = moveAction.ReadValue<Vector2>().x;
+        verticalInput = moveAction.ReadValue<Vector2>().y;
 
         // [4] move the player
-        transform.Translate(horizontalInput * speed * Time.deltaTime * Vector3.right);
+        transform.Translate(verticalInput * speed * Time.deltaTime * Vector3.left);
 
-        // [5] keep the player inbounds
-        // if (transform.position.x < -10)
-        // {
-        //     transform.position = new Vector3(-10, transform.position.y, transform.position.z);
-        // }
-
-        // [7] keep the player inbounds using xRange variable
-        if (transform.position.x < -xRange)
+        
+        if (transform.position.z < -zRange)
         {
-            transform.position = new Vector3(-xRange, transform.position.y, transform.position.z);
+            transform.position = new Vector3(transform.position.x, transform.position.y, -zRange);
         }
-        if (transform.position.x > xRange)
+        if (transform.position.z > zRange)
         {
-            transform.position = new Vector3(xRange, transform.position.y, transform.position.z);
+            transform.position = new Vector3(transform.position.x, transform.position.y, zRange);
         }
 
         // [12] check if the player is shooting

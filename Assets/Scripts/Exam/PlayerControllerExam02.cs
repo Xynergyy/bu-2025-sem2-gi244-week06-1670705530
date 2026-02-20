@@ -5,9 +5,11 @@ public class PlayerControllerExam02 : MonoBehaviour
 {
     public float speed;
     public float zRange = 10;
+
     public GameObject projectilePrefab;
 
     private float verticalInput;
+
     private InputAction moveAction;
     private InputAction shootAction;
 
@@ -21,5 +23,21 @@ public class PlayerControllerExam02 : MonoBehaviour
     void Update()
     {
         verticalInput = moveAction.ReadValue<Vector2>().y;
+        transform.Translate(verticalInput * speed * Time.deltaTime * Vector3.left);
+
+
+        if (transform.position.z < -zRange)
+        {
+            transform.position = new Vector3(transform.position.x, transform.position.y, -zRange);
+        }
+        if (transform.position.z > zRange)
+        {
+            transform.position = new Vector3(transform.position.x, transform.position.y, zRange);
+        }
+
+        if (shootAction.triggered)
+        {
+            Instantiate(projectilePrefab, transform.position, projectilePrefab.transform.rotation);
+        }
     }
 }
